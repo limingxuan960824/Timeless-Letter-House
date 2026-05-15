@@ -1,0 +1,117 @@
+/* 时光存信馆 · 低饱和极简 + 夜间 */
+:root {
+  --ink: #1a1a1a;
+  --rice: #f5f3ef;
+  --caramel: #a67b5b;
+  --glass: rgba(255, 255, 240, 0.22);
+  --shadow: 0 8px 32px rgba(26, 26, 26, 0.08);
+  --radius: 24px;
+  --font-serif: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+html.theme-dark {
+  --ink: #f5f3ef;
+  --rice: #1a1a1a;
+  --caramel: #c4a484;
+  --glass: rgba(30, 30, 30, 0.45);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--rice);
+  color: var(--ink);
+  transition: background 0.35s ease, color 0.35s ease;
+}
+
+h1,
+h2,
+h3,
+.app-title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.glass-card {
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: none;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  border: none;
+  background: rgba(255, 255, 255, 0.35);
+  color: var(--ink);
+  margin-bottom: 10px;
+  font-family: var(--font-sans);
+}
+
+html.theme-dark input,
+html.theme-dark textarea,
+html.theme-dark select {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ink);
+}
+
+button.primary {
+  width: 100%;
+  padding: 14px;
+  border-radius: var(--radius);
+  border: none;
+  background: var(--caramel);
+  color: var(--rice);
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  box-shadow: var(--shadow);
+}
+
+button.primary:active {
+  opacity: 0.92;
+}
+
+button.ghost {
+  background: transparent;
+  color: var(--caramel);
+  border: 1px solid rgba(166, 123, 91, 0.35);
+}
+
+.muted {
+  color: rgba(26, 26, 26, 0.55);
+  font-size: 13px;
+}
+
+html.theme-dark .muted {
+  color: rgba(245, 243, 239, 0.55);
+}
+
+a {
+  color: var(--caramel);
+}
+
+.nav-safe {
+  padding-bottom: 72px;
+}
+
+progress,
+[role='progressbar'] {
+  height: 2px;
+  accent-color: var(--caramel);
+}

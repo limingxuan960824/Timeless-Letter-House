@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: TimeLetter
+  datasource:
+    url: jdbc:mysql://localhost:3306/time_letter?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&characterEncoding=utf8&createDatabaseIfNotExist=true
+    username: root
+    password: ${MYSQL_PASSWORD:123456}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    database-platform: org.hibernate.dialect.MySQLDialect
+    properties:
+      hibernate:
+        format_sql: true
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 12MB
+
+server:
+  # 与 8080/8081 上常见服务错开；仍可用环境变量 SERVER_PORT 覆盖
+  port: ${SERVER_PORT:8082}
+
+app:
+  jwt:
+    # 生产环境务必通过环境变量覆盖（至少 32 字符）
+    secret: ${JWT_SECRET:TimeLetterDevJwtSecretKeyMustBe32Chars!!}
+    expiration-days: 7
+  aes:
+    # AES-256：32 字节 UTF-8；生产环境请用环境变量覆盖
+    key: ${AES_SECRET_KEY:TimeLetterDevAesKeyMustBe32Bytes!!}
+  admin:
+    api-token: ${ADMIN_API_TOKEN:timeletter-admin-dev-token}
